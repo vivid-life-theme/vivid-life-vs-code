@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-21
+
 ### Changed
 
 - design-system dependency bumped to 0.15.0; all 24 themes regenerated.
