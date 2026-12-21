@@ -8,10 +8,12 @@ VS Code color-theme port of the [Vivid Life design system](https://github.com/vi
 | ------------------------------------------------------------ | ----------------------------------------------------------------------- |
 | `build.mjs`                                                  | Reads foundation tokens, emits 24 theme JSONs to `themes/`              |
 | `.claudeignore`                                              | Paths Claude Code should skip when indexing (`node_modules/`, `*.vsix`) |
+| `.claude/learnings.md`                                       | Corrections and observations logged during sessions                     |
 | `.claude/settings.json`                                      | Permissions, PostToolUse Prettier hook, env defaults                    |
 | `.claude/skills/release/SKILL.md`                            | `/release` skill: version bump → CHANGELOG → tag → push                 |
 | `.claude/skills/vivid-life-theme/SKILL.md`                   | Port-side skill: how to read foundation tokens for theme generation     |
 | `.githooks/pre-commit`                                       | Runs sync-config-table.sh on every commit                               |
+| `.github/workflows/ci.yml`                                   | Runs the tests and checks `themes/` is up to date on PRs and `main`     |
 | `.github/workflows/claude-code-review.yml`                   | Auto-reviews PRs with Claude on open/synchronize                        |
 | `.github/workflows/claude.yml`                               | Responds to `@claude` mentions in issues, PRs, and review comments      |
 | `.github/workflows/publish-to-visual-studio-marketplace.yml` | Publishes to VS Code Marketplace on `v*` tag push                       |

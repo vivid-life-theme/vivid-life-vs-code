@@ -1,0 +1,37 @@
+name: CI
+
+# Runs the theme tests and checks that themes/ matches the source. The
+# publish workflow ships the committed themes/ without rebuilding them, so a
+# stale file would reach users.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - run: npm test
+
+      - name: Fail if themes/ is out of date
+        run: |
+          npm run build
+          git add --intent-to-add themes
+          git diff --exit-code --stat -- themes
