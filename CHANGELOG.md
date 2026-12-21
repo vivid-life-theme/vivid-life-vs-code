@@ -4,6 +4,14 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Changed
+
+- Normal file names in the sidebar are `fg` instead of `fg_muted`, so gitignored files still look dimmer than their neighbours. `list.inactiveSelectionForeground` follows, so a selected row doesn't dim when the sidebar loses focus.
+
+### Fixed
+
+- Gitignored files and folders are readable in the sidebar on all 24 themes. They used `fg_disabled`, which reached only 1.44–1.65:1 on Midnight's variant-coloured sidebar and at most 3.69:1 elsewhere; they now use `fg_muted` (at least 6.64:1).
+
 ## [0.4.0] - 2026-11-16
 
 ### Changed
