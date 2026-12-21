@@ -65,8 +65,9 @@ function buildWorkbenchColors(tokens, flavor, variant) {
   );
   // The frame carries the variant's colour around the grey work areas (title
   // bar, activity bar, tab strip, sidebar, status bar, panel tab row). Text on
-  // it is fg / fg_muted only — never fg_subtle — and accent-hued text uses
-  // frame.accent_text, not the accent.
+  // it is fg / fg_muted only — never fg_subtle — plus fg_frame_dim for
+  // gitignored files (git.ignored). Accent-hued text uses frame.accent_text,
+  // not the accent.
   const frame = f.frame[variant];
 
   // Debug-state background must differ from accent so the debug bar (and the
