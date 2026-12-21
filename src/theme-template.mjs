@@ -114,7 +114,7 @@ function buildWorkbenchColors(tokens, flavor, variant) {
     "editor.rangeHighlightBackground": o.highlight,
     "editor.symbolHighlightBackground": o.symbol_highlight,
     "editorCursor.foreground": accent,
-    "editorWhitespace.foreground": text.fg_disabled,
+    "editorWhitespace.foreground": text.fg_faint,
     "editorIndentGuide.background1": border.subtle,
     "editorIndentGuide.activeBackground1": border.default,
     "editorRuler.foreground": border.subtle,
