@@ -1,6 +1,8 @@
 // Maps Vivid Life foundation tokens to a VS Code color theme.
 // One pure function: (flavor, variant, tokens) -> theme JSON object.
 
+import { resolveColor as resolveTarget } from "@vivid-life-theme/design-system/tools/build-tokens";
+
 function resolveAccent(tokens, flavor, variant) {
   const shade = tokens.accent_shade[flavor][variant];
   return tokens.palette[variant][shade];
@@ -54,6 +56,13 @@ function buildWorkbenchColors(tokens, flavor, variant) {
     Object.entries(overlay).map(([name, recipe]) => [name, recipe.hexa]),
   );
   const accentOn = f.accent_on;
+  // Git colours come from the foundation's role map, not hand-picked tokens.
+  const git = Object.fromEntries(
+    Object.entries(tokens.workbench_color_roles.git).map(([role, target]) => [
+      role,
+      resolveTarget(tokens, flavor, variant, target),
+    ]),
+  );
   // The frame carries the variant's colour around the grey work areas (title
   // bar, activity bar, tab strip, sidebar, status bar, panel tab row). Text on
   // it is fg / fg_muted only — never fg_subtle — and accent-hued text uses
@@ -185,7 +194,7 @@ function buildWorkbenchColors(tokens, flavor, variant) {
 
     // sidebar
     "sideBar.background": frame.bg,
-    "sideBar.foreground": text.fg, // fg_muted is for gitignored files, which must look dimmer
+    "sideBar.foreground": text.fg, // not fg_muted: gitignored files must look clearly dimmer
     "sideBar.border": border.subtle,
     "sideBar.dropBackground": o.active,
     "sideBarTitle.foreground": text.fg,
@@ -413,13 +422,13 @@ function buildWorkbenchColors(tokens, flavor, variant) {
     "terminal.ansiBrightWhite": ansi.bright_white,
 
     // git decoration
-    "gitDecoration.addedResourceForeground": semantic.success,
-    "gitDecoration.modifiedResourceForeground": semantic.info,
-    "gitDecoration.deletedResourceForeground": semantic.danger,
+    "gitDecoration.addedResourceForeground": git.added,
+    "gitDecoration.modifiedResourceForeground": git.modified,
+    "gitDecoration.deletedResourceForeground": git.deleted,
     "gitDecoration.renamedResourceForeground": semantic.info,
-    "gitDecoration.untrackedResourceForeground": semantic.success,
-    "gitDecoration.ignoredResourceForeground": text.fg_muted,
-    "gitDecoration.conflictingResourceForeground": semantic.warning,
+    "gitDecoration.untrackedResourceForeground": git.untracked,
+    "gitDecoration.ignoredResourceForeground": git.ignored,
+    "gitDecoration.conflictingResourceForeground": git.conflicting,
     "gitDecoration.stageModifiedResourceForeground": semantic.warning,
     "gitDecoration.stageDeletedResourceForeground": semantic.danger,
     "gitDecoration.submoduleResourceForeground": text.fg_muted,
