@@ -6,11 +6,13 @@ All notable changes to this project will be documented in this file.
 
 ### Changed
 
-- Normal file names in the sidebar are `fg` instead of `fg_muted`, so gitignored files still look dimmer than their neighbours. `list.inactiveSelectionForeground` follows, so a selected row doesn't dim when the sidebar loses focus.
+- design-system dependency bumped to 0.15.0; all 24 themes regenerated.
+- Normal file names in the sidebar are `fg` instead of `fg_muted`, so gitignored files look dimmer than their neighbours. `list.inactiveSelectionForeground` follows, so a selected row doesn't dim when the sidebar loses focus.
+- Git decoration colours are read from the foundation's `workbench_color_roles.git` map instead of being picked in the port. Only the ignored colour changes.
 
 ### Fixed
 
-- Gitignored files and folders are readable in the sidebar on all 24 themes. They used `fg_disabled`, which reached only 1.44–1.65:1 on Midnight's variant-coloured sidebar and at most 3.69:1 elsewhere; they now use `fg_muted` (at least 6.64:1).
+- Gitignored files and folders are readable in the sidebar on all 24 themes. They used `fg_disabled`, which reached only 1.44–1.65:1 on Midnight's variant-coloured sidebar and at most 3.69:1 elsewhere; they now use the foundation's `git.ignored` role (`fg_frame_dim`, at least 6.05:1, and 4.5:1 on hovered and selected rows).
 
 ## [0.4.0] - 2026-11-16
 

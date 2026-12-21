@@ -323,11 +323,14 @@ test("Frame chrome and the text on it meet the foundation's port rules — all 2
           `${id}: ${key} (${c[key]}) is ${ratio.toFixed(2)}:1 on the frame (${frame})`,
         );
       }
-      // Ignored files are dimmer than their neighbours, but still readable.
+      // Ignored files are visibly dimmer than their neighbours, but still
+      // readable. 1.5 is a floor under the tightest flavor (Midnight, 1.60).
+      const gap =
+        contrast(frame, c["sideBar.foreground"]) /
+        contrast(frame, c["gitDecoration.ignoredResourceForeground"]);
       assert.ok(
-        contrast(frame, c["gitDecoration.ignoredResourceForeground"]) <
-          contrast(frame, c["sideBar.foreground"]),
-        `${id}: ignored files should be dimmer than sideBar.foreground`,
+        gap >= 1.5,
+        `${id}: ignored files are only ${gap.toFixed(2)}× dimmer than sideBar.foreground`,
       );
       // Selecting a row must not dim it once the sidebar loses focus.
       assert.equal(
