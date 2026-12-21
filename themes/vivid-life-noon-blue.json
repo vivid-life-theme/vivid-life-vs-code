@@ -360,7 +360,7 @@
     "debugToolBar.background": "#ffffff",
     "debugToolBar.border": "#d4d4d4",
     "debugIcon.breakpointForeground": "#7f1d1d",
-    "debugIcon.breakpointDisabledForeground": "#898989",
+    "debugIcon.breakpointDisabledForeground": "#737373",
     "debugIcon.breakpointUnverifiedForeground": "#525252",
     "debugIcon.startForeground": "#365314",
     "debugIcon.pauseForeground": "#1e3a8a",

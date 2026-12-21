@@ -300,6 +300,7 @@ test("Frame chrome and the text on it meet the foundation's port rules — all 2
     "activityBarBadge.background",
     "statusBar.border",
     "panelTitle.activeBorder",
+    "debugIcon.breakpointDisabledForeground", // Breakpoints view
   ];
   for (const flavor of FLAVORS) {
     for (const variant of VARIANTS) {

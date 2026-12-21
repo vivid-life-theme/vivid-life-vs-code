@@ -533,7 +533,7 @@ function buildWorkbenchColors(tokens, flavor, variant) {
     "debugToolBar.background": surface.bg_overlay,
     "debugToolBar.border": border.default,
     "debugIcon.breakpointForeground": semantic.danger,
-    "debugIcon.breakpointDisabledForeground": text.fg_faint,
+    "debugIcon.breakpointDisabledForeground": text.fg_disabled,
     "debugIcon.breakpointUnverifiedForeground": text.fg_subtle,
     "debugIcon.startForeground": semantic.success,
     "debugIcon.pauseForeground": semantic.info,
