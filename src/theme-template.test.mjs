@@ -291,6 +291,7 @@ test("Frame chrome and the text on it meet the foundation's port rules — all 2
     "gitDecoration.addedResourceForeground",
     "gitDecoration.modifiedResourceForeground",
     "gitDecoration.deletedResourceForeground",
+    "gitDecoration.ignoredResourceForeground",
     "gitDecoration.conflictingResourceForeground",
     "gitDecoration.submoduleResourceForeground",
   ];
@@ -322,7 +323,19 @@ test("Frame chrome and the text on it meet the foundation's port rules — all 2
           `${id}: ${key} (${c[key]}) is ${ratio.toFixed(2)}:1 on the frame (${frame})`,
         );
       }
-      // A selected-but-unfocused sidebar row draws fg_muted on the selected
+      // Ignored files are dimmer than their neighbours, but still readable.
+      assert.ok(
+        contrast(frame, c["gitDecoration.ignoredResourceForeground"]) <
+          contrast(frame, c["sideBar.foreground"]),
+        `${id}: ignored files should be dimmer than sideBar.foreground`,
+      );
+      // Selecting a row must not dim it once the sidebar loses focus.
+      assert.equal(
+        c["list.inactiveSelectionForeground"],
+        c["sideBar.foreground"],
+        `${id}: list.inactiveSelectionForeground should match sideBar.foreground`,
+      );
+      // A selected-but-unfocused sidebar row draws its text on the selected
       // wash composited over the frame.
       const wash = resolveOverlay(tokens, flavor, variant, "selected", {
         surface: "frame",

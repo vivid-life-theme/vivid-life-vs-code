@@ -185,7 +185,7 @@ function buildWorkbenchColors(tokens, flavor, variant) {
 
     // sidebar
     "sideBar.background": frame.bg,
-    "sideBar.foreground": text.fg_muted,
+    "sideBar.foreground": text.fg, // fg_muted is for gitignored files, which must look dimmer
     "sideBar.border": border.subtle,
     "sideBar.dropBackground": o.active,
     "sideBarTitle.foreground": text.fg,
@@ -301,7 +301,7 @@ function buildWorkbenchColors(tokens, flavor, variant) {
     "list.activeSelectionForeground": text.fg,
     "list.activeSelectionIconForeground": frame.accent_text,
     "list.inactiveSelectionBackground": o.selected,
-    "list.inactiveSelectionForeground": text.fg_muted,
+    "list.inactiveSelectionForeground": text.fg,
     "list.inactiveSelectionIconForeground": text.fg_muted,
     "list.hoverBackground": o.hover,
     "list.hoverForeground": text.fg,
@@ -418,7 +418,7 @@ function buildWorkbenchColors(tokens, flavor, variant) {
     "gitDecoration.deletedResourceForeground": semantic.danger,
     "gitDecoration.renamedResourceForeground": semantic.info,
     "gitDecoration.untrackedResourceForeground": semantic.success,
-    "gitDecoration.ignoredResourceForeground": text.fg_disabled,
+    "gitDecoration.ignoredResourceForeground": text.fg_muted,
     "gitDecoration.conflictingResourceForeground": semantic.warning,
     "gitDecoration.stageModifiedResourceForeground": semantic.warning,
     "gitDecoration.stageDeletedResourceForeground": semantic.danger,
