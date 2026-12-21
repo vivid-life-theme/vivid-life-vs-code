@@ -273,7 +273,7 @@
     "gitDecoration.deletedResourceForeground": "#fee2e2",
     "gitDecoration.renamedResourceForeground": "#dbeafe",
     "gitDecoration.untrackedResourceForeground": "#bef264",
-    "gitDecoration.ignoredResourceForeground": "#d4d4d4",
+    "gitDecoration.ignoredResourceForeground": "#b0b0b0",
     "gitDecoration.conflictingResourceForeground": "#fef9c3",
     "gitDecoration.stageModifiedResourceForeground": "#fef9c3",
     "gitDecoration.stageDeletedResourceForeground": "#fee2e2",

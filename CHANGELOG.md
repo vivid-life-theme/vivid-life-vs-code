@@ -6,6 +6,7 @@ All notable changes to this project will be documented in this file.
 
 ### Changed
 
+- design-system dependency bumped to 0.15.0; all 24 themes regenerated.
 - Normal file names in the sidebar are `fg` instead of `fg_muted`, so gitignored files look dimmer than their neighbours. `list.inactiveSelectionForeground` follows, so a selected row doesn't dim when the sidebar loses focus.
 - Git decoration colours are read from the foundation's `workbench_color_roles.git` map instead of being picked in the port. Only the ignored colour changes.
 
