@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Changed
+
+- design-system dependency bumped to 0.15.1; all 24 themes regenerated.
+- Whitespace dots and disabled breakpoints use `fg_faint` instead of `fg_disabled`, which 0.15.1 brightens for button labels. They now sit at about 3.2:1 on the editor in every flavor: slightly stronger than before on Midnight and Twilight, lighter on Noon, unchanged on Dawn.
+
 ## [0.4.1] - 2026-12-21
 
 ### Changed
